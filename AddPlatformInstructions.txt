@@ -1,0 +1,159 @@
+# HOW TO ADD A NEW PLATFORM TO THE TEMPLATE
+
+This procedure tells you how to add a new platform project to the template.
+The procedure uses the following placeholders:
+
+  <Platform>   The platform name. This is the name of the folder and of the project.
+  <choice>     The choice name. This is the short name that the user gives to the --Platforms option.
+
+Replace each placeholder with the name for your platform.
+
+The procedure also uses the following two symbols:
+
+  Include<Platform>             The symbol that is true when the user selects the platform.
+  AnyPlatformBefore<Platform>   The symbol that controls the comma before the platform entry.
+
+The platforms have a fixed order to handle selectively choosing platforms when creating a new project from the template, **all files MUST use the same order**.
+
+> To find the current order, read the "choices" list of the "Platforms" symbol in .template.config/template.json.
+> Select the position of the new platform in this order before you start.
+
+WARNING: DO NOT SAVE EmptyGame.sln FROM VISUAL STUDIO. VISUAL STUDIO REMOVES ALL THE "#if" LINES AND THE TEMPLATE BECOMES INCORRECT.
+
+Use a Text editor/VSCode/Rider for these operations without compiling.  Visual Studio will "correct" files, so do not use this.
+
+1. CREATE THE PLATFORM PROJECT
+
+> Ensure the platforms folders are clean before beginning by deleting any "bin" and "obj" folders.
+
+1.1  Copy the folder of the nearest comparable platform to Platforms/<Platform>.
+1.2  Change the name of the project file to EmptyGame.<Platform>.csproj.
+1.3  Edit the `csproj` project file.
+1.4  Set the MonoGame package references for the platform.
+1.5  Make sure that the package names have no spaces at the start or at the end.
+1.6  Set MonoGamePlatform to a name that the Content Builder knows.
+1.7  Do not add a ProjectGuid to the project file. The solution file contains the GUID.
+
+
+2. UPDATE EmptyGame.sln
+
+2.1  Make a new GUID for the project.
+2.2  Add the Project and EndProject lines for the new project.
+2.3  Put "#if (Include<Platform>)" before these lines and "#endif" after them.
+2.4  Add the configuration lines for the new GUID in ProjectConfigurationPlatforms.
+
+     Note: A desktop platform has 12 lines. A mobile platform has 18 lines, because it also has Deploy lines.
+
+2.5  Put "#if (Include<Platform>)" before these lines and "#endif" after them.
+2.6  Add one line in NestedProjects that puts the new GUID in the Platforms folder.
+
+     The GUID of the Platforms folder is 7A631850-E296-4ED5-9449-A8BE98E8E8DC.
+
+2.7  Put "#if (Include<Platform>)" before this line and "#endif" after it.
+2.8  Make sure that the file has no new solution folders.
+2.9  Make sure that the file has no byte order mark.
+
+
+3. UPDATE .template.config/template.json
+
+3.1  Add the new project GUID to the "guids" list.
+3.2  Add the platform to "monogame" / "longDescription".
+3.3  Add the platform to "monogame" / "platforms".
+3.4  Add the choice to "symbols" / "Platforms" / "choices".
+3.5  Add the symbol Include<Platform> with the value "Platforms == <choice>".
+3.6  If the platform is a desktop platform, add Include<Platform> to IncludeAnyDesktop.
+3.7  If the platform operates on macOS, add Include<Platform> to IncludeMacBundle.
+3.8  Add the symbol AnyPlatformBefore<Platform>.
+
+     Its value is Include<Platform> AND one or more of the platforms that come before it.
+     Example: "(Include<Platform> && (IncludeFirst || IncludeSecond))"
+
+     Note: The first platform in the order has no AnyPlatformBefore symbol.
+
+3.9  Add Include<Platform> to the AnyPlatformBefore symbol of each platform that comes after the new platform.
+3.10 If the new platform is the first in the order, add an AnyPlatformBefore symbol for the platform that was first.
+3.11 Add a line to "sources" / "modifiers" that excludes Platforms/<Platform>/** when Include<Platform> is false.
+3.12 If the platform has its own files in Resources, add them to the same "exclude" list.
+3.13 Change "defaultValue" only if the new platform must be the default.
+
+
+4. UPDATE THE VISUAL STUDIO CODE FILES
+
+Do this task for the .vscode/tasks.json and for .vscode/launch.json files.
+
+4.1  Copy the block of the platform that comes before the new platform.
+     A block has two parts: the comma part and the entry part.
+
+4.2  In the comma part, use "//#if (AnyPlatformBefore<Platform>)".
+4.3  In the entry part, use "//#if (Include<Platform>)".
+4.4  Change the platform name and the project path in the entry.
+4.5  In launch.json, make sure that "preLaunchTask" is the same as the "label" in tasks.json.
+4.6  If the new platform is the first in the order, do not add a comma part for it. Add a comma part for the platform that was first.
+
+
+5. UPDATE EmptyGame.slnLaunch
+
+5.1  Copy the block of the platform that comes before the new platform.
+5.2  In the comma part, use "//#if (AnyPlatformBefore<Platform>)".
+5.3  In the entry part, use "//#if (Include<Platform>)".
+5.4  Change the "Name" and the project "Path" in the entry.
+5.5  If the new platform is the first in the order, do not add a comma part for it. Add a comma part for the platform that was first.
+
+
+6. UPDATE README.md
+
+6.1  Add the platform folder to the "Solution layout" table.
+6.2  Add the choice to the list of platforms in the TIP block.
+6.3  Add the choice to the sentence that lists the choices.
+6.4  If the default changed, change the default in the same sentence.
+6.5  Update the copy of the "dotnet new monogame --help" output.
+6.6  If the platform operates on macOS, add it to the sentence about macOS/Info.plist.
+
+
+7. TEST THE TEMPLATE
+
+7.1  Install the template into a custom hive:
+
+       `dotnet new install . --debug:custom-hive ../mg-hive --force`
+
+7.2  Make a project for each of these sets of platforms:
+
+       - No --Platforms option (the default)
+       - The new platform only
+       - The new platform and one platform that comes before it
+       - The new platform and one platform that comes after it
+       - All platforms
+
+     Command:
+
+       `dotnet new monogame -n MyGame --Platforms <choice> -o ../MyGame --debug:custom-hive ../mg-hive`
+
+     Note: Put a space between the choices when you give more than one.
+
+7.3  For each project, make sure that these conditions are true:
+
+       - .vscode/launch.json, .vscode/tasks.json and MyGame.slnLaunch are valid JSON.
+       - Each of these files has one entry for each selected platform.
+       - MyGame.sln contains no "#if" or "#endif" lines.
+       - MyGame.sln has one project for each selected platform and one Content project.
+       - The Platforms folder contains only the selected platforms.
+
+7.4  Build the solution with "dotnet build".
+7.5  Build the solution in Visual Studio.
+
+     Note: Use a Visual Studio version that is compatible with the target framework of the projects.
+
+7.6  Publish the new platform project:
+
+       `dotnet restore`
+       `dotnet publish Platforms/<Platform>/MyGame.<Platform>.csproj -c Release`
+
+     Note: For a desktop platform, add a runtime identifier. Example: -r win-x64
+
+7.7  Start the game. Make sure that the window opens.
+
+
+8. KEEP THIS FILE OUT OF THE TEMPLATE
+
+This file is for the persons who maintain the template. It must not go into a generated project.
+The "sources" / "exclude" list in template.json contains "AddPlatformInstructions.txt". Do not remove it.

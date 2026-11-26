@@ -12,6 +12,7 @@ It contains no game code beyond a minimal `Game1` class and no content - a blank
 | `Resources/` | Your game's identity, icons and platform art, referenced by every platform. One copy of each asset, no duplicates per platform. |
 | `Content/` | The Content Builder project. Put your raw assets under `Content/Assets/` and register them in `Content/Builder/Builder.cs`. Content is built automatically as part of each platform build. |
 | `Platforms/DesktopGL/` | Cross-platform OpenGL desktop (Windows, Linux, macOS). |
+| `Platforms/DesktopGL4/` | Cross-platform OpenGL 4 desktop (Windows, Linux, macOS). |
 | `Platforms/DesktopVK/` | Cross-platform Vulkan desktop (Windows, Linux, macOS). |
 | `Platforms/WindowsDX/` | Windows DirectX 11 desktop. |
 | `Platforms/WindowsDX12/` | Windows DirectX 12 desktop. |
@@ -62,6 +63,7 @@ Or open the solution in Visual Studio, VS Code or Rider and pick a platform laun
 > The list of platforms supported by the template are as follows:
 >
 > - gl    - OpenGL Desktop
+> - gl4   - OpenGL 4 Desktop
 > - vk    - Vulkan Desktop
 > - dx    - Windows Desktop DirectX
 > - dx12  - Windows Desktop DirectX12
@@ -94,7 +96,7 @@ All project artwork is located under `Resources/`, linked into the projects that
 Each platform subfolder also holds that platform's manifest, where it has one:
 
 - `iOS/Info.plist` sets supported orientations, status bar and device family for mobile devices.
-- `macOS/Info.plist` describes a macOS `.app` bundle, for the DesktopGL and DesktopVK platforms only. It is a template: `macOS/MacBundle.targets` fills in the `$(...)` tokens from `Identity.props` and writes the result next to the binaries. Edit this file, not the generated copy.
+- `macOS/Info.plist` describes a macOS `.app` bundle, for the DesktopGL, DesktopGL4 and DesktopVK platforms only. It is a template: `macOS/MacBundle.targets` fills in the `$(...)` tokens from `Identity.props` and writes the result next to the binaries. Edit this file, not the generated copy.
 
 ## Notes
 
@@ -128,7 +130,7 @@ The template has two short names, `monogame` and `mg-emptygame`, and either work
 
 ### Options
 
-Separate `--Platforms` values with spaces, not commas. The choices are `gl`, `vk`, `dx`, `dx12`, `android` and `ios`, and the default is `gl`. Add `--GameTitle "My Game"` to give the game a display name different from the project name. `dotnet new monogame --help` lists everything.
+Separate `--Platforms` values with spaces, not commas. The choices are `gl`, `gl4`, `vk`, `dx`, `dx12`, `android` and `ios`, and the default is `gl4`. Add `--GameTitle "My Game"` to give the game a display name different from the project name. `dotnet new monogame --help` lists everything.
 
 ```sh
 dotnet new monogame -n MyGame --Platforms gl vk dx dx12 -o ../MyGame
@@ -184,16 +186,17 @@ Options:
 Template options:
   -G, --GameTitle <GameTitle>                  The display name for your game that players will see. This is also used as the assembly name. Defaults to the project name.
                                                Type: text
-  -P, --Platforms <android|dx|dx12|gl|ios|vk>  Target platforms.
+  -P, --Platforms <android|dx|dx12|gl|gl4|ios|vk>  Target platforms.
                                                Type: choice
                                                  gl       Cross-platform OpenGL desktop
+                                                 gl4      Cross-platform OpenGL 4 desktop
                                                  vk       Cross-platform Vulkan desktop
                                                  dx       Windows DirectX 11 desktop
                                                  dx12     Windows DirectX 12 desktop
                                                  android  Android mobile
                                                  ios      iOS mobile
                                                Multiple values are allowed: True
-                                               Default: gl
+                                               Default: gl4
 ```
 
 `Template options` at the bottom is the part specific to this template. Everything above it is standard `dotnet new`. Both template options have short aliases, so `-P gl vk` works as well as `--Platforms gl vk`.

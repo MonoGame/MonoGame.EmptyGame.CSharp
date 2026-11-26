@@ -15,6 +15,7 @@
     "87B031AE-5EF8-494B-8110-B78E7BF9845E",
     "AD61BC2D-97B7-4397-8674-51844650ED55",
     "FA10FE7F-AB33-41E5-90F7-6CDC996C2B2C",
+    "65AFC775-C27F-442E-85B1-1D45BF99AF5C",
     "AAAD44FB-1793-49C5-9C6D-B0581D62476E",
     "79817634-0377-4F9D-B4F9-C82C2B47EECB",
     "EB421ACF-391D-48F7-94E6-BA8512D08511",
@@ -23,7 +24,7 @@
 
   "monogame": {
     "category": "Templates",
-    "longDescription": "A clean, empty multi-platform MonoGame solution. Includes a single shared Source folder with a minimal Game1 class compiled into every platform, an empty Content Builder project ready for your assets, and projects for DesktopGL, DesktopVK (Vulkan), WindowsDX (DirectX 11), WindowsDX12, Android and iOS. Package versions are managed centrally with a single MonoGame version property.",
+    "longDescription": "A clean, empty multi-platform MonoGame solution. Includes a single shared Source folder with a minimal Game1 class compiled into every platform, an empty Content Builder project ready for your assets, and projects for DesktopGL, DesktopGL4 (OpenGL 4), DesktopVK (Vulkan), WindowsDX (DirectX 11), WindowsDX12, Android and iOS. Package versions are managed centrally with a single MonoGame version property.",
     "images": [ 
       "https://raw.githubusercontent.com/MonoGame/MonoGame.EmptyGame.CSharp/refs/heads/main/Screenshots/screenshot.png", 
       "https://raw.githubusercontent.com/MonoGame/MonoGame.EmptyGame.CSharp/refs/heads/main/Screenshots/screenshot2.png" 
@@ -37,6 +38,7 @@
     "templateVersion": "1.0.0",
     "platforms": {
       "gl":      { "target": "DesktopGL",   "folder": "Platforms/DesktopGL" },
+      "gl4":     { "target": "DesktopGL4",  "folder": "Platforms/DesktopGL4" },
       "vk":      { "target": "DesktopVK",   "folder": "Platforms/DesktopVK" },
       "dx":      { "target": "WindowsDX",   "folder": "Platforms/WindowsDX" },
       "dx12":    { "target": "WindowsDX12", "folder": "Platforms/WindowsDX12" },
@@ -119,30 +121,33 @@
       "allowMultipleValues": true,
       "choices": [
         { "choice": "gl",      "description": "Cross-platform OpenGL desktop" },
+        { "choice": "gl4",     "description": "Cross-platform OpenGL 4 desktop" },
         { "choice": "vk",      "description": "Cross-platform Vulkan desktop" },
         { "choice": "dx",      "description": "Windows DirectX 11 desktop" },
         { "choice": "dx12",    "description": "Windows DirectX 12 desktop" },
         { "choice": "android", "description": "Android mobile" },
         { "choice": "ios",     "description": "iOS mobile" }
       ],
-      "defaultValue": "gl",
+      "defaultValue": "gl4",
       "description": "Target platforms."
     },
 
     "IncludeDesktopGL":   { "type": "computed", "value": "Platforms == gl" },
+    "IncludeDesktopGL4":  { "type": "computed", "value": "Platforms == gl4" },
     "IncludeDesktopVK":   { "type": "computed", "value": "Platforms == vk" },
     "IncludeWindowsDX":   { "type": "computed", "value": "Platforms == dx" },
     "IncludeWindowsDX12": { "type": "computed", "value": "Platforms == dx12" },
     "IncludeAndroid":     { "type": "computed", "value": "Platforms == android" },
     "IncludeiOS":         { "type": "computed", "value": "Platforms == ios" },
-    "IncludeAnyDesktop":  { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12)" },
-    "IncludeMacBundle":   { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopVK)" },
+    "IncludeAnyDesktop":  { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12)" },
+    "IncludeMacBundle":   { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK)" },
 
-    "AnyPlatformBeforeDesktopVK":   { "type": "computed", "value": "(IncludeDesktopVK && IncludeDesktopGL)" },
-    "AnyPlatformBeforeWindowsDX":   { "type": "computed", "value": "(IncludeWindowsDX && (IncludeDesktopGL || IncludeDesktopVK))" },
-    "AnyPlatformBeforeWindowsDX12": { "type": "computed", "value": "(IncludeWindowsDX12 && (IncludeDesktopGL || IncludeDesktopVK || IncludeWindowsDX))" },
-    "AnyPlatformBeforeAndroid":     { "type": "computed", "value": "(IncludeAndroid && (IncludeDesktopGL || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12))" },
-    "AnyPlatformBeforeiOS":         { "type": "computed", "value": "(IncludeiOS && (IncludeDesktopGL || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12 || IncludeAndroid))" }
+    "AnyPlatformBeforeDesktopGL4":  { "type": "computed", "value": "(IncludeDesktopGL4 && IncludeDesktopGL)" },
+    "AnyPlatformBeforeDesktopVK":   { "type": "computed", "value": "(IncludeDesktopVK && (IncludeDesktopGL || IncludeDesktopGL4))" },
+    "AnyPlatformBeforeWindowsDX":   { "type": "computed", "value": "(IncludeWindowsDX && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK))" },
+    "AnyPlatformBeforeWindowsDX12": { "type": "computed", "value": "(IncludeWindowsDX12 && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX))" },
+    "AnyPlatformBeforeAndroid":     { "type": "computed", "value": "(IncludeAndroid && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12))" },
+    "AnyPlatformBeforeiOS":         { "type": "computed", "value": "(IncludeiOS && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12 || IncludeAndroid))" }
   },
 
   "SpecialCustomOperations": {
@@ -207,11 +212,13 @@
         "Tools/**",
         "Screenshots/**",
         "LICENSE",
+        "AddPlatformInstructions.txt",
         ".gitignore",
         ".editorconfig"
       ],
       "modifiers": [
         { "condition": "(!IncludeDesktopGL)",   "exclude": [ "Platforms/DesktopGL/**" ] },
+        { "condition": "(!IncludeDesktopGL4)",  "exclude": [ "Platforms/DesktopGL4/**" ] },
         { "condition": "(!IncludeDesktopVK)",   "exclude": [ "Platforms/DesktopVK/**" ] },
         { "condition": "(!IncludeWindowsDX)",   "exclude": [ "Platforms/WindowsDX/**" ] },
         { "condition": "(!IncludeWindowsDX12)", "exclude": [ "Platforms/WindowsDX12/**" ] },

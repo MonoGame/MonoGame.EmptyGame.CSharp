@@ -10,6 +10,18 @@
             "preLaunchTask": "Build: DesktopGL"
         }
 //#endif
+//#if (AnyPlatformBeforeDesktopGL4)
+        ,
+//#endif
+//#if (IncludeDesktopGL4)
+        {
+            "name": "EmptyGame (DesktopGL4)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopGL4/EmptyGame.DesktopGL4.csproj",
+            "preLaunchTask": "Build: DesktopGL4"
+        }
+//#endif
 //#if (AnyPlatformBeforeDesktopVK)
         ,
 //#endif

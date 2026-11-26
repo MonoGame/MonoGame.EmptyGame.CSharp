@@ -16,6 +16,24 @@
             "problemMatcher": "$msCompile"
         }
 //#endif
+//#if (AnyPlatformBeforeDesktopGL4)
+        ,
+//#endif
+//#if (IncludeDesktopGL4)
+        {
+            "label": "Build: DesktopGL4",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/Platforms/DesktopGL4/EmptyGame.DesktopGL4.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary",
+                "/tl:off"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+//#endif
 //#if (AnyPlatformBeforeDesktopVK)
         ,
 //#endif

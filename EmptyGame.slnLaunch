@@ -14,6 +14,24 @@
     ]
   }
 //#endif
+//#if (AnyPlatformBeforeDesktopGL4)
+  ,
+//#endif
+//#if (IncludeDesktopGL4)
+  {
+    "Name": "DesktopGL4",
+    "Projects": [
+      {
+        "Path": "Platforms\\DesktopGL4\\EmptyGame.DesktopGL4.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Content\\Content.csproj",
+        "Action": "None"
+      }
+    ]
+  }
+//#endif
 //#if (AnyPlatformBeforeDesktopVK)
   ,
 //#endif
