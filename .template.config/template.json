@@ -1,10 +1,10 @@
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "MonoGame Foundation",
-  "classifications": [ "MonoGame", "Games", "Empty", "Desktop", "Mobile", "Windows", "Linux", "macOS", "Android", "iOS" ],
+  "classifications": [ "MonoGame", "Games", "Empty", "Desktop", "Mobile", "Web", "Windows", "Linux", "macOS", "Android", "iOS" ],
   "identity": "MonoGame.EmptyGame.CSharp",
   "name": "MonoGame Empty Game",
-  "description": "A clean, empty MonoGame solution for all supported desktop and mobile platforms, using the new Content Builder. A single shared Game1 class, an empty content project and one project per platform - a blank canvas for any game.",
+  "description": "A clean, empty MonoGame solution for all supported desktop, mobile and web platforms, using the new Content Builder. A single shared Game1 class, an empty content project and one project per platform - a blank canvas for any game.",
   "shortName": [ "monogame", "mg-emptygame" ],
   "defaultName": "MyGame",
   "tags": { "language": "C#", "type": "project" },
@@ -18,13 +18,14 @@
     "65AFC775-C27F-442E-85B1-1D45BF99AF5C",
     "AAAD44FB-1793-49C5-9C6D-B0581D62476E",
     "79817634-0377-4F9D-B4F9-C82C2B47EECB",
+    "2719C353-6B22-4445-AA47-C09D564D7886",
     "EB421ACF-391D-48F7-94E6-BA8512D08511",
     "7A631850-E296-4ED5-9449-A8BE98E8E8DC"
   ],
 
   "monogame": {
     "category": "Templates",
-    "longDescription": "A clean, empty multi-platform MonoGame solution. Includes a single shared Source folder with a minimal Game1 class compiled into every platform, an empty Content Builder project ready for your assets, and projects for DesktopGL, DesktopGL4 (OpenGL 4), DesktopVK (Vulkan), WindowsDX (DirectX 11), WindowsDX12, Android and iOS. Package versions are managed centrally with a single MonoGame version property.",
+    "longDescription": "A clean, empty multi-platform MonoGame solution. Includes a single shared Source folder with a minimal Game1 class compiled into every platform, an empty Content Builder project ready for your assets, and projects for DesktopGL, DesktopGL4 (OpenGL 4), DesktopVK (Vulkan), WindowsDX (DirectX 11), WindowsDX12, Android, iOS and WebGL2 (browser). Package versions are managed centrally with a single MonoGame version property.",
     "images": [ 
       "https://raw.githubusercontent.com/MonoGame/MonoGame.EmptyGame.CSharp/refs/heads/main/Screenshots/screenshot.png", 
       "https://raw.githubusercontent.com/MonoGame/MonoGame.EmptyGame.CSharp/refs/heads/main/Screenshots/screenshot2.png" 
@@ -43,7 +44,8 @@
       "dx":      { "target": "WindowsDX",   "folder": "Platforms/WindowsDX" },
       "dx12":    { "target": "WindowsDX12", "folder": "Platforms/WindowsDX12" },
       "android": { "target": "Android",     "folder": "Platforms/Android" },
-      "ios":     { "target": "iOS",         "folder": "Platforms/iOS" }
+      "ios":     { "target": "iOS",         "folder": "Platforms/iOS" },
+      "web":     { "target": "WebGL2",      "folder": "Platforms/WebGL2" }
     }
   },
 
@@ -126,7 +128,8 @@
         { "choice": "dx",      "description": "Windows DirectX 11 desktop" },
         { "choice": "dx12",    "description": "Windows DirectX 12 desktop" },
         { "choice": "android", "description": "Android mobile" },
-        { "choice": "ios",     "description": "iOS mobile" }
+        { "choice": "ios",     "description": "iOS mobile" },
+        { "choice": "web",     "description": "WebGL2 browser" }
       ],
       "defaultValue": "gl4",
       "description": "Target platforms."
@@ -139,6 +142,7 @@
     "IncludeWindowsDX12": { "type": "computed", "value": "Platforms == dx12" },
     "IncludeAndroid":     { "type": "computed", "value": "Platforms == android" },
     "IncludeiOS":         { "type": "computed", "value": "Platforms == ios" },
+    "IncludeWebGL2":      { "type": "computed", "value": "Platforms == web" },
     "IncludeAnyDesktop":  { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12)" },
     "IncludeMacBundle":   { "type": "computed", "value": "(IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK)" },
 
@@ -147,7 +151,8 @@
     "AnyPlatformBeforeWindowsDX":   { "type": "computed", "value": "(IncludeWindowsDX && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK))" },
     "AnyPlatformBeforeWindowsDX12": { "type": "computed", "value": "(IncludeWindowsDX12 && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX))" },
     "AnyPlatformBeforeAndroid":     { "type": "computed", "value": "(IncludeAndroid && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12))" },
-    "AnyPlatformBeforeiOS":         { "type": "computed", "value": "(IncludeiOS && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12 || IncludeAndroid))" }
+    "AnyPlatformBeforeiOS":         { "type": "computed", "value": "(IncludeiOS && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12 || IncludeAndroid))" },
+    "AnyPlatformBeforeWebGL2":      { "type": "computed", "value": "(IncludeWebGL2 && (IncludeDesktopGL || IncludeDesktopGL4 || IncludeDesktopVK || IncludeWindowsDX || IncludeWindowsDX12 || IncludeAndroid || IncludeiOS))" }
   },
 
   "SpecialCustomOperations": {
@@ -208,6 +213,7 @@
         ".vs/**",
         "**/bin/**",
         "**/obj/**",
+        "**/wwwroot/Content/**",
         "**/*.tmp",
         "Tools/**",
         "Screenshots/**",
@@ -224,6 +230,7 @@
         { "condition": "(!IncludeWindowsDX12)", "exclude": [ "Platforms/WindowsDX12/**" ] },
         { "condition": "(!IncludeAndroid)",     "exclude": [ "Platforms/Android/**", "Resources/Android/**" ] },
         { "condition": "(!IncludeiOS)",         "exclude": [ "Platforms/iOS/**", "Resources/iOS/**", "Resources/Icon.png" ] },
+        { "condition": "(!IncludeWebGL2)",      "exclude": [ "Platforms/WebGL2/**" ] },
         { "condition": "(!IncludeAnyDesktop)",  "exclude": [ "Resources/Icon.ico", "Resources/Icon.bmp" ] },
         { "condition": "(!IncludeMacBundle)",   "exclude": [ "Resources/macOS/**" ] }
       ]

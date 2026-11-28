@@ -114,3 +114,6 @@ UpgradeLog*.XML
 
 .vs/
 .user
+
+# Content built into the WebGL2 project by the Content Builder
+Platforms/WebGL2/wwwroot/Content/

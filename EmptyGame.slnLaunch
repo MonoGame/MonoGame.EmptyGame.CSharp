@@ -122,4 +122,22 @@
     ]
   }
 //#endif
+//#if (AnyPlatformBeforeWebGL2)
+  ,
+//#endif
+//#if (IncludeWebGL2)
+  {
+    "Name": "WebGL2",
+    "Projects": [
+      {
+        "Path": "Platforms\\WebGL2\\EmptyGame.WebGL2.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Content\\Content.csproj",
+        "Action": "None"
+      }
+    ]
+  }
+//#endif
 ]

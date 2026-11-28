@@ -13,6 +13,8 @@ The procedure also uses the following two symbols:
   Include<Platform>             The symbol that is true when the user selects the platform.
   AnyPlatformBefore<Platform>   The symbol that controls the comma before the platform entry.
 
+> The choice name can be different from the platform name for example: The WebGL2 platform has the choice name "web".
+
 The platforms have a fixed order to handle selectively choosing platforms when creating a new project from the template, **all files MUST use the same order**.
 
 > To find the current order, read the "choices" list of the "Platforms" symbol in .template.config/template.json.
@@ -33,6 +35,12 @@ Use a Text editor/VSCode/Rider for these operations without compiling.  Visual S
 1.5  Make sure that the package names have no spaces at the start or at the end.
 1.6  Set MonoGamePlatform to a name that the Content Builder knows.
 1.7  Do not add a ProjectGuid to the project file. The solution file contains the GUID.
+1.8  If the platform is a web platform, do the steps that follow:
+
+       - Use the WebGL2 platform as the source of the copy. It uses a different SDK and has more files than the other platforms.
+       - Keep the static files of the page in the "wwwroot" folder of the project. The SDK finds them only in that folder.
+       - Add the platform to Content/BuildContent.targets. The content must go into the "wwwroot" folder, not into the output folder.
+       - Add a constant to the project file and use it in Source/Game1.cs to remove the call to Exit(). A page in a browser cannot close the game.
 
 
 2. UPDATE EmptyGame.sln
@@ -42,7 +50,7 @@ Use a Text editor/VSCode/Rider for these operations without compiling.  Visual S
 2.3  Put "#if (Include<Platform>)" before these lines and "#endif" after them.
 2.4  Add the configuration lines for the new GUID in ProjectConfigurationPlatforms.
 
-     Note: A desktop platform has 12 lines. A mobile platform has 18 lines, because it also has Deploy lines.
+     Note: A desktop platform or a web platform has 12 lines. A mobile platform has 18 lines, because it also has Deploy lines.
 
 2.5  Put "#if (Include<Platform>)" before these lines and "#endif" after them.
 2.6  Add one line in NestedProjects that puts the new GUID in the Platforms folder.
@@ -62,6 +70,7 @@ Use a Text editor/VSCode/Rider for these operations without compiling.  Visual S
 3.4  Add the choice to "symbols" / "Platforms" / "choices".
 3.5  Add the symbol Include<Platform> with the value "Platforms == <choice>".
 3.6  If the platform is a desktop platform, add Include<Platform> to IncludeAnyDesktop.
+     Note: A web platform is not a desktop platform and is not a mobile platform. Do not add it to IncludeAnyDesktop or to IncludeMacBundle.
 3.7  If the platform operates on macOS, add Include<Platform> to IncludeMacBundle.
 3.8  Add the symbol AnyPlatformBefore<Platform>.
 
@@ -75,6 +84,8 @@ Use a Text editor/VSCode/Rider for these operations without compiling.  Visual S
 3.11 Add a line to "sources" / "modifiers" that excludes Platforms/<Platform>/** when Include<Platform> is false.
 3.12 If the platform has its own files in Resources, add them to the same "exclude" list.
 3.13 Change "defaultValue" only if the new platform must be the default.
+3.14 If the build writes files into the project folder, add these files to the "sources" / "exclude" list.
+     Example: "**/wwwroot/Content/**" for the content of a web platform.
 
 
 4. UPDATE THE VISUAL STUDIO CODE FILES
@@ -149,8 +160,14 @@ Do this task for the .vscode/tasks.json and for .vscode/launch.json files.
        `dotnet publish Platforms/<Platform>/MyGame.<Platform>.csproj -c Release`
 
      Note: For a desktop platform, add a runtime identifier. Example: -r win-x64
+     Note: For a web platform, first install the workload with "dotnet workload install wasm-tools".
 
 7.7  Start the game. Make sure that the window opens.
+
+     For a web platform, do these two tests. Make sure that the game shows in the browser in each test.
+
+       - Start the project with "dotnet run" and open the address that the command shows.
+       - Put the "wwwroot" folder of the publish output on a static web server and open the page.
 
 
 8. KEEP THIS FILE OUT OF THE TEMPLATE

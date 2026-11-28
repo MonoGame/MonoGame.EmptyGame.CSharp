@@ -1,6 +1,6 @@
 # Empty-Game
 
-A clean, empty [MonoGame](https://monogame.net/) project for all supported desktop and mobile platforms, using the new MonoGame Content Builder.
+A clean, empty [MonoGame](https://monogame.net/) project for all supported desktop, mobile and web platforms, using the new MonoGame Content Builder.
 
 It contains no game code beyond a minimal `Game1` class and no content - a blank canvas for building any game.
 
@@ -18,6 +18,7 @@ It contains no game code beyond a minimal `Game1` class and no content - a blank
 | `Platforms/WindowsDX12/` | Windows DirectX 12 desktop. |
 | `Platforms/Android/` | Android mobile (`net10.0-android`). |
 | `Platforms/iOS/` | iOS mobile (`net10.0-ios`, requires a Mac to build/deploy). |
+| `Platforms/WebGL2/` | WebGL2 browser (`browser-wasm`, requires the `wasm-tools` workload). |
 
 Each folder under `Platforms/` contains only its entry point and platform-specific configuration; all game logic lives once in `Source/`.
 
@@ -69,8 +70,31 @@ Or open the solution in Visual Studio, VS Code or Rider and pick a platform laun
 > - dx12  - Windows Desktop DirectX12
 > - android - Android mobile
 > - ios - iOS mobile
+> - web - WebGL2 browser
 >
 > run `dotnet new monogame --help` for more details on the parameters for the template.
+
+## Running in the browser
+
+The `web` platform builds your game to WebAssembly and draws with WebGL2. It needs the .NET WebAssembly build tools, installed once per machine:
+
+```sh
+dotnet workload install wasm-tools
+```
+
+Then run the project. It starts a local web server and prints the address to open:
+
+```sh
+dotnet run --project Platforms/WebGL2
+```
+
+`Platforms/WebGL2/wwwroot/index.html` is the page that hosts the game. Edit it to change the loading screen, the page title or the favicon. Built content is written to `Platforms/WebGL2/wwwroot/Content/`, so keep that folder out of source control.
+
+To put the game online, publish it and upload the `wwwroot` folder from the publish output to any static web host:
+
+```sh
+dotnet publish Platforms/WebGL2 -c Release
+```
 
 ## Adding content
 
@@ -130,7 +154,7 @@ The template has two short names, `monogame` and `mg-emptygame`, and either work
 
 ### Options
 
-Separate `--Platforms` values with spaces, not commas. The choices are `gl`, `gl4`, `vk`, `dx`, `dx12`, `android` and `ios`, and the default is `gl4`. Add `--GameTitle "My Game"` to give the game a display name different from the project name. `dotnet new monogame --help` lists everything.
+Separate `--Platforms` values with spaces, not commas. The choices are `gl`, `gl4`, `vk`, `dx`, `dx12`, `android`, `ios` and `web`, and the default is `gl4`. Add `--GameTitle "My Game"` to give the game a display name different from the project name. `dotnet new monogame --help` lists everything.
 
 ```sh
 dotnet new monogame -n MyGame --Platforms gl vk dx dx12 -o ../MyGame
@@ -167,7 +191,7 @@ If you installed into a throwaway hive, add `--debug:custom-hive ../mg-hive` to 
 ```text
 MonoGame Empty Game (C#)
 Author: MonoGame Foundation
-Description: A clean, empty MonoGame solution for all supported desktop and mobile platforms, using the new Content Builder. A single shared Game1 class, an empty content project and one project per platform - a blank canvas for any game.
+Description: A clean, empty MonoGame solution for all supported desktop, mobile and web platforms, using the new Content Builder. A single shared Game1 class, an empty content project and one project per platform - a blank canvas for any game.
 
 Usage:
   dotnet new monogame [options] [template options]
@@ -184,19 +208,20 @@ Options:
   --type <project>        Specifies the template type to instantiate.
 
 Template options:
-  -G, --GameTitle <GameTitle>                  The display name for your game that players will see. This is also used as the assembly name. Defaults to the project name.
-                                               Type: text
-  -P, --Platforms <android|dx|dx12|gl|gl4|ios|vk>  Target platforms.
-                                               Type: choice
-                                                 gl       Cross-platform OpenGL desktop
-                                                 gl4      Cross-platform OpenGL 4 desktop
-                                                 vk       Cross-platform Vulkan desktop
-                                                 dx       Windows DirectX 11 desktop
-                                                 dx12     Windows DirectX 12 desktop
-                                                 android  Android mobile
-                                                 ios      iOS mobile
-                                               Multiple values are allowed: True
-                                               Default: gl4
+  -G, --GameTitle <GameTitle>                          The display name for your game that players will see. This is also used as the assembly name. Defaults to the project name.
+                                                       Type: text
+  -P, --Platforms <android|dx|dx12|gl|gl4|ios|vk|web>  Target platforms.
+                                                       Type: choice
+                                                         gl       Cross-platform OpenGL desktop
+                                                         gl4      Cross-platform OpenGL 4 desktop
+                                                         vk       Cross-platform Vulkan desktop
+                                                         dx       Windows DirectX 11 desktop
+                                                         dx12     Windows DirectX 12 desktop
+                                                         android  Android mobile
+                                                         ios      iOS mobile
+                                                         web      WebGL2 browser
+                                                       Multiple values are allowed: True
+                                                       Default: gl4
 ```
 
 `Template options` at the bottom is the part specific to this template. Everything above it is standard `dotnet new`. Both template options have short aliases, so `-P gl vk` works as well as `--Platforms gl vk`.

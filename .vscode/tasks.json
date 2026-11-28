@@ -124,5 +124,23 @@
             "problemMatcher": "$msCompile"
         }
 //#endif
+//#if (AnyPlatformBeforeWebGL2)
+        ,
+//#endif
+//#if (IncludeWebGL2)
+        {
+            "label": "Build: WebGL2",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/Platforms/WebGL2/EmptyGame.WebGL2.csproj",
+                "/property:GenerateFullPaths=true",
+                "/consoleloggerparameters:NoSummary",
+                "/tl:off"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+//#endif
     ]
 }

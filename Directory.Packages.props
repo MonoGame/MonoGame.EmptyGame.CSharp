@@ -1,5 +1,5 @@
 <Project>
   <PropertyGroup>
-    <MonoGameVersion>3.8.*</MonoGameVersion>
+    <MonoGameVersion>3.8.*-*</MonoGameVersion>
   </PropertyGroup>
 </Project>

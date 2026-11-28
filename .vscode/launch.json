@@ -80,5 +80,17 @@
             "preLaunchTask": "Build: iOS"
         }
 //#endif
+//#if (AnyPlatformBeforeWebGL2)
+        ,
+//#endif
+//#if (IncludeWebGL2)
+        {
+            "name": "EmptyGame (WebGL2)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/WebGL2/EmptyGame.WebGL2.csproj",
+            "preLaunchTask": "Build: WebGL2"
+        }
+//#endif
     ]
 }
