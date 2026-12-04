@@ -4,7 +4,7 @@
 <plist version="1.0">
 <dict>
 	<key>MinimumOSVersion</key>
-	<string>12.2</string>
+	<string>15.0</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationLandscapeLeft</string>
@@ -23,5 +23,7 @@
 	</array>
 	<key>XSAppIconAssets</key>
 	<string>AppIcon.xcassets/AppIcon.appiconset</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict/>
 </dict>
 </plist>
