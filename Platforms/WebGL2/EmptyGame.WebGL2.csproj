@@ -10,12 +10,17 @@
     <MonoGamePlatform>WebGL2</MonoGamePlatform>
     <DefineConstants>$(DefineConstants);BROWSER</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+      <RunAOTCompilation>true</RunAOTCompilation>
+  </PropertyGroup>
+    
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
   </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Native" Version="$(MonoGameVersion)" />
     <PackageReference Include="MonoGame.Runtime.Browser.WebGL2" Version="$(MonoGameVersion)" />
