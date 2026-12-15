@@ -4,13 +4,18 @@
     <CollectBundleResourcesDependsOn>BuildContent;AddGeneratedContentAssets;$(CollectBundleResourcesDependsOn)</CollectBundleResourcesDependsOn>
   </PropertyGroup>
 
+  <ItemGroup>
+    <UpToDateCheckInput Include="$(MSBuildThisFileDirectory)Assets\**\*" />
+  </ItemGroup>    
+
   <Target Name="BuildContent" AfterTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-    <MSBuild Projects="$(MSBuildThisFileDirectory)Content.csproj" Targets="Restore" Properties="Configuration=Debug;MSBuildRestoreSessionId=ContentBuilder" RemoveProperties="TargetFramework;RuntimeIdentifier;RuntimeIdentifiers" />
-    <MSBuild Projects="$(MSBuildThisFileDirectory)Content.csproj" Targets="Build" Properties="Configuration=Debug" RemoveProperties="TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)Content.csproj" Targets="Restore" Properties="MSBuildRestoreSessionId=ContentBuilder" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained" />
+    <MSBuild Projects="$(MSBuildThisFileDirectory)Content.csproj" Targets="Build" RemoveProperties="Configuration;TargetFramework;RuntimeIdentifier;RuntimeIdentifiers;SelfContained">
       <Output TaskParameter="TargetOutputs" ItemName="_ContentBuilderAssembly" />
     </MSBuild>
     <PropertyGroup>
       <ContentOutput>$([MSBuild]::NormalizePath('$(ProjectDir)', '$(OutputPath)').TrimEnd('\/'))</ContentOutput>
+      <!-- WebGL2 needs content placed in the wwwroot directory -->
       <ContentOutput Condition="'$(MonoGamePlatform)' == 'WebGL2'">$([MSBuild]::NormalizePath('$(ProjectDir)', 'wwwroot').TrimEnd('\/'))</ContentOutput>
       <ContentTemp>$([MSBuild]::NormalizePath('$(ProjectDir)', '$(IntermediateOutputPath)').TrimEnd('\/'))</ContentTemp>
       <ContentArgs>build -p $(MonoGamePlatform) -s "$(MSBuildThisFileDirectory)Assets" -o "$(ContentOutput)" -i "$(ContentTemp)"</ContentArgs>
@@ -18,9 +23,13 @@
     </PropertyGroup>
     <Exec Command="&quot;$(ContentCommand)&quot; $(ContentArgs)" WorkingDirectory="$(MSBuildThisFileDirectory)..\" CustomErrorRegularExpression="\[E\] .+" CustomWarningRegularExpression="\[W\] .+" />
   </Target>
-  <Target Name="AddGeneratedContentAssets" AfterTargets="BuildContent" Condition="'$(DesignTimeBuild)' != 'true'">
+  <Target Name="AddGeneratedContentAssets"
+    AfterTargets="BuildContent" Condition="'$(DesignTimeBuild)' != 'true'">
     <ItemGroup>
-      <GeneratedAsset Include="$(ContentOutput)\Content\**\*" />
+      <GeneratedAsset Include="$([MSBuild]::NormalizePath('$(ProjectDir)', '$(OutputPath)'))Content\**\*"
+        Condition="'$(MonoGamePlatform)' != 'WebGL2'" />
+      <GeneratedAsset Include="$(ContentOutput)\Content\**\*"
+        Condition="'$(MonoGamePlatform)' == 'WebGL2'" />
 
       <!-- Post Process Android Assets -->
       <AndroidAsset Include="@(GeneratedAsset)"
@@ -41,6 +50,12 @@
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       </ContentWithTargetPath>
 
+      <!-- 
+          WebGL2:
+          On the first content build, generated assets do not yet exist in wwwroot.
+          On subsequent builds, assets from the previous build are implicitly included by the Web SDK.
+          Replace those items so Static Web Assets sees each generated asset once.
+      -->
       <Content Remove="@(GeneratedAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')"
         Condition="'$(MonoGamePlatform)' == 'WebGL2'" />
       <Content Include="@(GeneratedAsset->'wwwroot\Content\%(RecursiveDir)%(Filename)%(Extension)')"

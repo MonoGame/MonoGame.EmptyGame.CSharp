@@ -25,9 +25,6 @@
     <Compile Include="..\..\Source\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="$(MonoGameVersion)" />
   </ItemGroup>
   <Import Project="..\..\Content\BuildContent.targets" />

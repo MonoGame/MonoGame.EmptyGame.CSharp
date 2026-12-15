@@ -18,9 +18,6 @@
     </AndroidResource>
   </ItemGroup>
   <ItemGroup>
-    <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Android" Version="$(MonoGameVersion)" />
   </ItemGroup>
   <Import Project="..\..\Content\BuildContent.targets" />
