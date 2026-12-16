@@ -37,9 +37,7 @@ else
 
 return builder.FailedToBuild > 0 ? -1 : 0;
 
-namespace EmptyGame;
-
-public class Builder : ContentBuilder
+internal class Builder : ContentBuilder
 {
     public override IContentCollection GetContentCollection()
     {
